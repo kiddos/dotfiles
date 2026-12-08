@@ -1,5 +1,8 @@
-if test -d $HOME/.cargo
+if test -f "$HOME/.cargo/env.fish"
   source "$HOME/.cargo/env.fish"
+end
+
+if status is-interactive
   if command -q lsd
     alias ls=lsd
     alias sl=lsd
@@ -9,10 +12,9 @@ if test -d $HOME/.cargo
     alias lt='lsd --tree'
   end
   if command -q zoxide
-    zoxide init fish | source
-    alias cd=z
+    zoxide init fish --cmd cd | source
   end
-  if command -q du
+  if command -q dust
     alias du=dust
   end
   if command -q navi

@@ -1,21 +1,20 @@
-if status is-interactive
-    # Commands to run in interactive sessions can go here
+if test -d $HOME/.local/bin
+    fish_add_path -ga $HOME/.local/bin
 end
 
-set -U fish_greeting
+set -gx SSH_KEY_PATH $HOME/.ssh/rsa_id
+set -gx MENUCONFIG_STYLE monochrome
 
-# environment variable {
-# local path
-set -gx PATH $PATH $HOME/.local/bin
-# ssh {
-set -x SSH_KEY_PATH "~/.ssh/rsa_id"
-alias ssh="TERM=xterm-256color /usr/bin/ssh"
-# }
-# macro {
-alias :q=exit
-alias :Q=exit
-alias kubectl="minikube kubectl --"
-alias bcmake="cmake -B build .; make -C build -j8"
-# }
-set -x MENUCONFIG_STYLE monochrome
-set -g fish_emoji_width 1
+if status is-interactive
+    set -g fish_greeting
+    set -g fish_emoji_width 1
+
+    function ssh --wraps=/usr/bin/ssh --description 'ssh with xterm-256color'
+        TERM=xterm-256color /usr/bin/ssh $argv
+    end
+
+    abbr -a :q exit
+    abbr -a :Q exit
+    abbr -a kubectl 'minikube kubectl --'
+    abbr -a bcmake 'cmake -B build .; make -C build -j8'
+end
